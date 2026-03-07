@@ -1,0 +1,99 @@
+.footer-section {
+    background-color: var(--navy);
+    color: var(--white);
+    padding: 80px 0 20px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr  1.5fr;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+.footer-col h4 {
+    color: var(--white);
+    margin-bottom: 24px;
+}
+.footer-logo  {
+  color: unset;
+    fill: unset;      
+}
+
+.footer-tagline {
+    color: #9CA3AF;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.social-icons {
+    display: flex;
+    gap: 16px;
+}
+
+.social-icons a {
+    color: #9CA3AF;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--white);
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #9CA3AF;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: var(--white);
+    padding-left: 5px;
+}
+
+.contact-col p {
+    color: #9CA3AF;
+    margin-bottom: 12px;
+}
+
+.newsletter {
+    margin-top: 24px;
+    display: flex;
+    gap: 8px;
+}
+
+.newsletter input {
+    padding: 10px;
+    border-radius: 4px;
+    border: none;
+    width: 100%;
+}
+
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: 4px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 24px;
+    text-align: center;
+    color: #6B7280;
+    font-size: 14px;
+}
+
+@media (max-width: 968px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+}

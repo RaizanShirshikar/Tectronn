@@ -1,0 +1,288 @@
+/* ============================================
+   Products.css — Industrial Product Page
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ---------- CSS Variables ---------- */
+:root {
+    --accent: #5b6eff;
+    --accent-light: rgba(91, 110, 255, 0.1);
+    --accent-border: rgba(91, 110, 255, 0.3);
+    --accent-shadow: rgba(91, 110, 255, 0.35);
+    --text-dark: #1e2448;
+    --text-muted: #5a6275;
+    --bg-page: #f5f6ff;
+    --bg-card: #ffffff;
+    --grid-line: rgba(30, 36, 72, 0.05);
+}
+
+/* ---------- Page Shell ---------- */
+.products-page {
+    position: relative;
+    min-height: 100vh;
+    background-color: var(--bg-page);
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    padding: 80px 0 100px;
+}
+
+/* Subtle grid background */
+.products-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ---------- Container ---------- */
+.products-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+/* ---------- Header ---------- */
+.products-header {
+    text-align: center;
+    margin-bottom: 64px;
+    animation: fadeUp 0.6s ease both;
+}
+
+.products-eyebrow {
+    display: inline-block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-light);
+    border: 1px solid var(--accent-border);
+    padding: 5px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+}
+
+.products-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.15;
+    margin: 0 0 18px;
+    letter-spacing: -0.02em;
+}
+
+.products-title em {
+    font-style: italic;
+    color: var(--accent);
+}
+
+.products-subtitle {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.75;
+}
+
+/* ---------- Grid ---------- */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+@media (max-width: 1024px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+    .products-container {
+        padding: 0 20px;
+    }
+}
+
+/* ---------- Product Card ---------- */
+.product-card {
+    position: relative;
+    background: var(--bg-card);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow:
+        0 1px 3px rgba(30, 36, 72, 0.06),
+        0 4px 16px rgba(30, 36, 72, 0.05);
+    transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+                box-shadow 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+    animation: fadeUp 0.55s ease both;
+    animation-delay: var(--delay, 0s);
+    cursor: pointer;
+}
+
+.product-card.is-hovered {
+    transform: translateY(-8px);
+    box-shadow:
+        0 12px 40px rgba(91, 110, 255, 0.14),
+        0 2px 8px rgba(30, 36, 72, 0.06);
+}
+
+/* ---------- Card Image ---------- */
+.product-card__image-wrap {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: #eef0ff;
+    flex-shrink: 0;
+}
+
+.product-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.product-card.is-hovered .product-card__image {
+    transform: scale(1.07);
+}
+
+.product-card__image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        transparent 40%,
+        rgba(30, 36, 72, 0.3) 100%
+    );
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+.product-card.is-hovered .product-card__image-overlay {
+    opacity: 0.75;
+}
+
+/* ---------- Badge ---------- */
+.product-card__badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 100px;
+    box-shadow: 0 4px 12px var(--accent-shadow);
+}
+
+/* ---------- Card Body ---------- */
+.product-card__body {
+    padding: 24px 26px 28px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.product-card__tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.product-card__name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin: 0 0 12px;
+    line-height: 1.3;
+}
+
+.product-card__desc {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    line-height: 1.75;
+    flex: 1;
+    margin: 0 0 22px;
+}
+
+/* ---------- CTA ---------- */
+.product-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--text-dark);
+    padding-bottom: 2px;
+    width: fit-content;
+    transition: color 0.25s ease, border-color 0.25s ease, gap 0.25s ease;
+}
+
+.product-card__cta:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    gap: 11px;
+}
+
+.product-card__cta svg {
+    transition: transform 0.25s ease;
+}
+
+.product-card__cta:hover svg {
+    transform: translateX(3px);
+}
+
+/* ---------- Animated border on hover ---------- */
+.product-card__border {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    border: 2px solid transparent;
+    pointer-events: none;
+    transition: border-color 0.35s ease;
+}
+
+.product-card.is-hovered .product-card__border {
+    border-color: var(--accent-border);
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

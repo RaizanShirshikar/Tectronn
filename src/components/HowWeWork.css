@@ -1,0 +1,77 @@
+.work-section {
+    background-color: var(--white);
+}
+
+.steps-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    position: relative;
+}
+
+.step-card {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    padding: 20px;
+}
+
+.step-number {
+    font-size: 80px;
+    font-weight: 700;
+    color: #EDEEF0;
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 0;
+}
+
+.step-content {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+}
+
+.step-icon {
+    color: var(--primary-blue);
+    margin-bottom: 24px;
+    background: var(--white);
+    display: inline-block;
+    padding: 10px;
+    border-radius: 50%;
+}
+
+.step-title {
+    color: var(--navy);
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.step-desc {
+    color: var(--gray-text);
+    line-height: 1.6;
+}
+
+.step-connector {
+    position: absolute;
+    top: 40%;
+    right: -25%;
+    /* Adjust based on gap */
+    width: 50%;
+    /* Connector length */
+    height: 2px;
+    background-color: #E5E7EB;
+    z-index: 0;
+}
+
+@media (max-width: 768px) {
+    .steps-container {
+        flex-direction: column;
+        gap: 80px;
+    }
+
+    .step-connector {
+        display: none;
+    }
+}

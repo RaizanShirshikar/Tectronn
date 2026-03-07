@@ -1,0 +1,39 @@
+.clients-section {
+    background-color: var(--light-gray-bg);
+    padding: 60px 0;
+}
+
+.clients-title {
+    color: var(--gray-text);
+    font-size: 18px;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.clients-grid {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.client-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #9CA3AF;
+    font-weight: 700;
+    font-size: 20px;
+    filter: grayscale(100%);
+    opacity: 0.7;
+    transition: all 0.3s ease;
+}
+
+.client-logo:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+    color: var(--navy);
+    transform: translateY(-5px);
+}
